@@ -1,0 +1,475 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #1E3A5F;
+    outline-offset: 2px;
+  }
+
+  .dark button:focus-visible,
+  .dark a:focus-visible,
+  .dark input:focus-visible,
+  .dark select:focus-visible,
+  .dark textarea:focus-visible {
+    outline-color: #D4A359;
+  }
+}
+
+/* Smooth compositor-only module transition & interactive surface lift (<= 180ms) */
+@keyframes viewFadeSettle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ui-view-enter {
+  animation: viewFadeSettle 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ui-card-interactive {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.ui-card-interactive:hover {
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ui-view-enter,
+  .kindle-eink-refresh {
+    animation: none !important;
+  }
+
+  .ui-card-interactive:hover,
+  .kindle-book-cover:hover {
+    transform: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.48);
+}
+
+/* Reading typography scales */
+.reading-sm {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.reading-md {
+  font-size: 1.0625rem;
+  line-height: 1.78;
+}
+
+.reading-lg {
+  font-size: 1.25rem;
+  line-height: 1.82;
+}
+
+.reading-xl {
+  font-size: 1.4375rem;
+  line-height: 1.85;
+}
+
+/* Print / PDF Export clean styling */
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Realistic 3D Book Page-Turn & Curl Reader */
+.book-stage-perspective {
+  perspective: 2400px;
+  perspective-origin: 50% 48%;
+}
+
+.book-leaf-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-face-3d {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-face-back-3d {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+.book-corner-peel-right {
+  background: linear-gradient(
+    315deg,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(255, 255, 255, 0.85) 36%,
+    rgba(0, 0, 0, 0.08) 48%,
+    transparent 54%
+  );
+  transition: width 220ms ease, height 220ms ease, opacity 220ms ease;
+}
+
+.book-corner-peel-left {
+  background: linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(255, 255, 255, 0.85) 36%,
+    rgba(0, 0, 0, 0.08) 48%,
+    transparent 54%
+  );
+  transition: width 220ms ease, height 220ms ease, opacity 220ms ease;
+}
+
+/* ==========================================================================
+   KINDLE E-INK OPERATING SYSTEM THEME (html.theme-kindle)
+   Authentic Kindle Paperwhite / Oasis monochrome E-Ink surface,
+   Bookerly-inspired Literata serif, crisp 1px hairlines & calm reading ergonomics
+   ========================================================================== */
+
+html.theme-kindle {
+  --kindle-bg: #F6F5F0;
+  --kindle-surface: #FFFFFF;
+  --kindle-surface-muted: #ECEAE3;
+  --kindle-ink: #141414;
+  --kindle-ink-muted: #555550;
+  --kindle-border: #D4D1C8;
+  --kindle-border-strong: #1A1A1A;
+  --kindle-accent: #141414;
+  --kindle-accent-fg: #F6F5F0;
+  --kindle-serif: "Literata", Georgia, Cambria, "Times New Roman", serif;
+  --kindle-ui: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--kindle-ui);
+}
+
+html.theme-kindle.kindle-surface-paper {
+  --kindle-bg: #F5F4EE;
+  --kindle-surface: #FCFCF9;
+  --kindle-surface-muted: #EAE8E0;
+  --kindle-ink: #141414;
+  --kindle-ink-muted: #52524D;
+  --kindle-border: #D2CFC6;
+  --kindle-border-strong: #1A1A1A;
+  --kindle-accent: #141414;
+  --kindle-accent-fg: #F5F4EE;
+}
+
+html.theme-kindle.kindle-surface-sepia {
+  --kindle-bg: #F3EBD8;
+  --kindle-surface: #FAF4E6;
+  --kindle-surface-muted: #E8DEC7;
+  --kindle-ink: #271E15;
+  --kindle-ink-muted: #655644;
+  --kindle-border: #D5C7AC;
+  --kindle-border-strong: #3B2D1F;
+  --kindle-accent: #271E15;
+  --kindle-accent-fg: #FAF4E6;
+}
+
+html.theme-kindle.kindle-surface-white {
+  --kindle-bg: #FFFFFF;
+  --kindle-surface: #FFFFFF;
+  --kindle-surface-muted: #F3F3F1;
+  --kindle-ink: #0F0F0F;
+  --kindle-ink-muted: #555555;
+  --kindle-border: #DCDCD8;
+  --kindle-border-strong: #111111;
+  --kindle-accent: #111111;
+  --kindle-accent-fg: #FFFFFF;
+}
+
+html.theme-kindle.kindle-surface-night {
+  --kindle-bg: #0D0D0E;
+  --kindle-surface: #151517;
+  --kindle-surface-muted: #1E1E21;
+  --kindle-ink: #EAEAE6;
+  --kindle-ink-muted: #9E9E98;
+  --kindle-border: #2C2C30;
+  --kindle-border-strong: #E6E6E2;
+  --kindle-accent: #EAEAE6;
+  --kindle-accent-fg: #0D0D0E;
+}
+
+html.theme-kindle body {
+  background-color: var(--kindle-bg) !important;
+  color: var(--kindle-ink) !important;
+  font-family: var(--kindle-ui);
+}
+
+html.theme-kindle h1,
+html.theme-kindle h2,
+html.theme-kindle h3,
+html.theme-kindle .font-editorial,
+html.theme-kindle .font-serif-display {
+  font-family: var(--kindle-serif);
+}
+
+html.theme-kindle.kindle-font-bookerly .reading-body,
+html.theme-kindle.kindle-font-bookerly article p {
+  font-family: var(--kindle-serif);
+}
+
+html.theme-kindle.kindle-font-sans .reading-body,
+html.theme-kindle.kindle-font-sans article p {
+  font-family: var(--kindle-ui);
+}
+
+html.theme-kindle.kindle-font-mono .reading-body,
+html.theme-kindle.kindle-font-mono article p {
+  font-family: var(--font-mono);
+}
+
+/* Harmonize module surfaces & accents across the whole app when Kindle theme is active */
+html.theme-kindle .kindle-viewport-main {
+  background-color: var(--kindle-bg);
+  color: var(--kindle-ink);
+}
+
+html.theme-kindle .kindle-viewport-main .bg-white,
+html.theme-kindle .kindle-viewport-main .bg-\[\#FAF8F5\],
+html.theme-kindle .kindle-viewport-main .bg-\[\#FAF8F4\],
+html.theme-kindle .kindle-viewport-main .bg-\[\#FAF7F0\],
+html.theme-kindle .kindle-viewport-main .bg-\[\#FAF6EC\],
+html.theme-kindle .kindle-viewport-main .dark\:bg-\[\#1A1D22\],
+html.theme-kindle .kindle-viewport-main .dark\:bg-\[\#161B22\],
+html.theme-kindle .kindle-viewport-main .dark\:bg-\[\#151920\],
+html.theme-kindle .kindle-viewport-main .dark\:bg-\[\#171B22\],
+html.theme-kindle .kindle-viewport-main .dark\:bg-\[\#12161C\] {
+  background-color: var(--kindle-surface);
+}
+
+html.theme-kindle .kindle-viewport-main .bg-\[\#1E3A5F\],
+html.theme-kindle.dark .kindle-viewport-main .dark\:bg-\[\#D4A359\] {
+  background-color: var(--kindle-accent);
+  color: var(--kindle-accent-fg);
+}
+
+html.theme-kindle .kindle-viewport-main .text-\[\#1E3A5F\],
+html.theme-kindle .kindle-viewport-main .text-\[\#9C6E21\],
+html.theme-kindle.dark .kindle-viewport-main .dark\:text-\[\#D4A359\] {
+  color: var(--kindle-ink);
+}
+
+html.theme-kindle .kindle-viewport-main .border-\[\#E2DDD3\],
+html.theme-kindle .kindle-viewport-main .border-stone-200,
+html.theme-kindle.dark .kindle-viewport-main .dark\:border-stone-800,
+html.theme-kindle.dark .kindle-viewport-main .dark\:border-\[\#242B35\] {
+  border-color: var(--kindle-border);
+}
+
+/* Tactile Kindle Book Cover Spine & Jacket Effect */
+.kindle-book-cover {
+  position: relative;
+  box-shadow:
+    inset 4px 0 0 rgba(0, 0, 0, 0.09),
+    inset 6px 0 6px rgba(0, 0, 0, 0.05),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.kindle-book-cover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 4px 0 0 rgba(0, 0, 0, 0.12),
+    inset 6px 0 8px rgba(0, 0, 0, 0.06),
+    0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+html.dark .kindle-book-cover {
+  box-shadow:
+    inset 4px 0 0 rgba(255, 255, 255, 0.1),
+    inset 6px 0 8px rgba(0, 0, 0, 0.4),
+    0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle E-Ink page refresh animation */
+@keyframes kindleEinkPulse {
+  0% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.kindle-eink-refresh {
+  animation: kindleEinkPulse 180ms ease-out;
+}
+
+/* ==========================================================================
+   HIGHLIGHTER PEN (CANETA MARCA-TEXTO) — VIBRANT MULTI-COLOR HIGHLIGHTS
+   Explicitly preserved across Light, Sepia, Dark, Pulpit & Kindle surfaces
+   ========================================================================== */
+
+.minister-highlight-mark {
+  border-radius: 3px;
+  padding: 0.04em 0.16em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+  transition: filter 140ms ease, box-shadow 140ms ease;
+}
+
+.minister-highlight-mark:hover {
+  filter: brightness(0.95);
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.22);
+}
+
+.minister-highlight-yellow {
+  background-color: rgba(254, 240, 138, 0.92) !important;
+  color: #1c1917 !important;
+  border-bottom: 2px solid #eab308;
+}
+
+.minister-highlight-green {
+  background-color: rgba(187, 247, 208, 0.92) !important;
+  color: #14532d !important;
+  border-bottom: 2px solid #22c55e;
+}
+
+.minister-highlight-blue {
+  background-color: rgba(186, 230, 253, 0.92) !important;
+  color: #0c4a6e !important;
+  border-bottom: 2px solid #0ea5e9;
+}
+
+.minister-highlight-pink {
+  background-color: rgba(251, 207, 232, 0.92) !important;
+  color: #831843 !important;
+  border-bottom: 2px solid #ec4899;
+}
+
+.minister-highlight-orange {
+  background-color: rgba(254, 215, 170, 0.94) !important;
+  color: #7c2d12 !important;
+  border-bottom: 2px solid #f97316;
+}
+
+.minister-highlight-purple {
+  background-color: rgba(233, 213, 255, 0.92) !important;
+  color: #581c87 !important;
+  border-bottom: 2px solid #a855f7;
+}
+
+html.dark .minister-highlight-yellow,
+.pulpit-surface-dark .minister-highlight-yellow {
+  background-color: rgba(250, 204, 21, 0.34) !important;
+  color: #fef9c3 !important;
+  border-bottom: 2px solid #facc15;
+}
+
+html.dark .minister-highlight-green,
+.pulpit-surface-dark .minister-highlight-green {
+  background-color: rgba(74, 222, 128, 0.28) !important;
+  color: #dcfce7 !important;
+  border-bottom: 2px solid #4ade80;
+}
+
+html.dark .minister-highlight-blue,
+.pulpit-surface-dark .minister-highlight-blue {
+  background-color: rgba(56, 189, 248, 0.30) !important;
+  color: #e0f2fe !important;
+  border-bottom: 2px solid #38bdf8;
+}
+
+html.dark .minister-highlight-pink,
+.pulpit-surface-dark .minister-highlight-pink {
+  background-color: rgba(244, 114, 182, 0.30) !important;
+  color: #fce7f3 !important;
+  border-bottom: 2px solid #f472b6;
+}
+
+html.dark .minister-highlight-orange,
+.pulpit-surface-dark .minister-highlight-orange {
+  background-color: rgba(251, 146, 60, 0.32) !important;
+  color: #ffedd5 !important;
+  border-bottom: 2px solid #fb923c;
+}
+
+html.dark .minister-highlight-purple,
+.pulpit-surface-dark .minister-highlight-purple {
+  background-color: rgba(192, 132, 252, 0.30) !important;
+  color: #f3e8ff !important;
+  border-bottom: 2px solid #c084fc;
+}
+
+/* Tactile cursor feedback when Highlighter Pen Mode is active */
+.highlighter-pen-active {
+  cursor: text;
+}
+
+
+

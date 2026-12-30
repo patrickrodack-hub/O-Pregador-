@@ -1,0 +1,6 @@
+{
+  "name": "Púlpito & Palavra",
+  "description": "Plataforma ministerial offline para pregadores, pastores, professores de EBD e obreiros com esboços bíblicos, estudos doutrinários, liturgias, pesquisa bíblica e cronômetro de púlpito.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
