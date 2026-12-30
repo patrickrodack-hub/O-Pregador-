@@ -54,6 +54,9 @@ function getFriendlyHttpError(status: number, fallback: string): string {
   if (status === 429) {
     return 'Muitas solicitações seguidas. Aguarde alguns segundos e tente novamente.';
   }
+  if (status === 500) {
+    return 'O servidor encontrou um erro interno ao processar a solicitação (HTTP 500). Tente novamente em instantes.';
+  }
   if (status === 502 || status === 503 || status === 504) {
     return 'O servidor está temporariamente indisponível ou demorou a responder. Aguarde alguns instantes e tente novamente.';
   }
